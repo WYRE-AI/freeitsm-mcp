@@ -94,13 +94,13 @@ describe("HTTP host check and body limit", () => {
     const addr = server.address();
     return typeof addr === "object" && addr ? addr.port : 0;
   }
-  async function raw(port: number, host: string, body = "{}", headers: Record<string, string> = {}) {
+  async function raw(port: number, host: string, body = "{}", headers: Record<string, string> = {}, path = "/mcp") {
     const http = await import("node:http");
     return new Promise<{ status: number; body: string }>((resolve, reject) => {
       const t = Math.floor(Date.now() / 1000);
       const sig = createHmac("sha256", SECRET).update(`t=${t}`).digest("hex");
       const req = http.request(
-        { host: "127.0.0.1", port, path: "/mcp", method: "POST", headers: { Host: host, "x-gateway-s2s": `t=${t},v1=${sig}`, "content-type": "application/json", ...headers } },
+        { host: "127.0.0.1", port, path, method: "POST", headers: { Host: host, "x-gateway-s2s": `t=${t},v1=${sig}`, "content-type": "application/json", ...headers } },
         (res) => {
           let d = "";
           res.on("data", (c) => (d += c));
@@ -131,6 +131,12 @@ describe("HTTP host check and body limit", () => {
   it("returns 400 for invalid JSON", async () => {
     const port = await start();
     expect((await raw(port, "localhost", "{nope")).status).toBe(400);
+  });
+
+  it("returns 400 for an unparseable request target", async () => {
+    const port = await start();
+    const r = await raw(port, "localhost", "{}", {}, "//");
+    expect(r.status).toBe(400);
   });
 });
 

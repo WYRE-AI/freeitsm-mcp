@@ -239,32 +239,32 @@ export const ENDPOINTS: readonly EndpointSpec[] = [
       },
       priority: {
         in: "body",
-        type: "string",
+        type: ["string", "null"],
         description: "New priority (null clears)",
       },
       priority_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "New priority (null clears)",
       },
       ticket_type_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "New classification (null clears)",
       },
       origin_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "New classification (null clears)",
       },
       department_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "New classification (null clears)",
       },
       assigned_analyst_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Reassign (null unassigns)",
       },
       first_time_fix: {
@@ -278,6 +278,7 @@ export const ENDPOINTS: readonly EndpointSpec[] = [
       },
       work_start_at: {
         in: "body",
+        type: ["string", "null"],
         description: "Scheduled work start, ISO 8601 (null clears)",
       },
       sensitivity: {
@@ -717,27 +718,27 @@ export const ENDPOINTS: readonly EndpointSpec[] = [
       },
       asset_type_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Classification (null clears). cost_centre_id: an active cost centre of the asset's company; an asset may keep one that has since been made inactive",
       },
       asset_status_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Classification (null clears). cost_centre_id: an active cost centre of the asset's company; an asset may keep one that has since been made inactive",
       },
       location_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Classification (null clears). cost_centre_id: an active cost centre of the asset's company; an asset may keep one that has since been made inactive",
       },
       supplier_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Classification (null clears). cost_centre_id: an active cost centre of the asset's company; an asset may keep one that has since been made inactive",
       },
       cost_centre_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Classification (null clears). cost_centre_id: an active cost centre of the asset's company; an asset may keep one that has since been made inactive",
       },
       purchase_date: {
@@ -1133,27 +1134,27 @@ export const ENDPOINTS: readonly EndpointSpec[] = [
       },
       priority: {
         in: "body",
-        type: "string",
+        type: ["string", "null"],
         description: "New priority (null clears)",
       },
       priority_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "New priority (null clears)",
       },
       assigned_analyst_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Reassign (null unassigns)",
       },
       root_cause: {
         in: "body",
-        type: "string",
+        type: ["string", "null"],
         description: "RCA fields (null clears)",
       },
       workaround: {
         in: "body",
-        type: "string",
+        type: ["string", "null"],
         description: "RCA fields (null clears)",
       },
       is_known_error: {
@@ -1532,6 +1533,37 @@ export const ENDPOINTS: readonly EndpointSpec[] = [
         type: "integer",
         description: "Move through the lifecycle (Draft → Pending Approval → Approved → Scheduled → In Progress → Completed/Failed)",
       },
+      risk_likelihood: {
+        in: "body",
+        type: "integer",
+        description: "1-5 each — score and level are computed",
+      },
+      risk_impact_score: {
+        in: "body",
+        type: "integer",
+        description: "1-5 each — score and level are computed",
+      },
+      description: {
+        in: "body",
+        description: "The plan bodies",
+      },
+      reason_for_change: {
+        in: "body",
+        type: "string",
+        description: "The plan bodies",
+      },
+      risk_evaluation: {
+        in: "body",
+        description: "The plan bodies",
+      },
+      test_plan: {
+        in: "body",
+        description: "The plan bodies",
+      },
+      rollback_plan: {
+        in: "body",
+        description: "The plan bodies",
+      },
       pir_was_successful: {
         in: "body",
         description: "Post-implementation review",
@@ -1808,12 +1840,12 @@ export const ENDPOINTS: readonly EndpointSpec[] = [
       },
       owner_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Review-cycle fields (null clears)",
       },
       next_review_date: {
         in: "body",
-        type: "string",
+        type: ["string", "null"],
         description: "Review-cycle fields (null clears)",
       },
       save_as_version: {
@@ -1974,21 +2006,22 @@ export const ENDPOINTS: readonly EndpointSpec[] = [
       },
       assigned_analyst_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Assignment",
       },
       assigned_team_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Assignment",
       },
       start_date: {
         in: "body",
+        type: ["string", "null"],
         description: "YYYY-MM-DD. estimate_hours (3.3.0): how long it should take, in hours (e.g. 1.5); null = not estimated",
       },
       due_date: {
         in: "body",
-        type: "string",
+        type: ["string", "null"],
         description: "YYYY-MM-DD. estimate_hours (3.3.0): how long it should take, in hours (e.g. 1.5); null = not estimated",
       },
       parent_task_id: {
@@ -2756,6 +2789,11 @@ export const ENDPOINTS: readonly EndpointSpec[] = [
         type: "string",
         description: "Replaces the narrative",
       },
+      title: {
+        in: "body",
+        type: "string",
+        description: "Update title",
+      },
       services: {
         in: "body",
         description: "Replaces the affected-services set when sent",
@@ -2908,7 +2946,7 @@ export const ENDPOINTS: readonly EndpointSpec[] = [
       },
       cost_centre_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "An active cost centre of the company they will be in, or null. Moving company with tenant_id needs one of the new company's (or null) when they have one",
       },
     },

@@ -161,14 +161,14 @@ function buildRequest(
   if (missing.length > 0) return { missing };
 
   for (const [key, value] of Object.entries(args)) {
-    if (value === undefined || value === null) continue;
+    if (value === undefined) continue;
     const spec = endpoint.params[key];
     if (!spec) continue; // only declared params are forwarded
     if (spec.in === "path") continue;
     const location = spec.in;
     // A body-typed value on a GET/DELETE has nowhere to go but the query string.
     if (location === "body" && isBodyMethod) body[key] = value;
-    else query.set(key, stringifyQuery(value));
+    else if (value !== null) query.set(key, stringifyQuery(value));
   }
 
   const qs = query.toString();

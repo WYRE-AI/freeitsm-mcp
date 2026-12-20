@@ -117,6 +117,35 @@ describe("FreeITSM tool call", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("accepts documented change update risk and plan arguments", async () => {
+    process.env.FREEITSM_TOOL_TIERS = "write";
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ data: {} }), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const result = await callTool(
+      "freeitsm_change_update",
+      { id: 1, risk_likelihood: 2, risk_impact_score: 3, description: "Plan", reason_for_change: "Reason" },
+      credentials,
+    );
+    expect(result.isError).toBeUndefined();
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(JSON.parse(init.body as string)).toEqual({
+      risk_likelihood: 2,
+      risk_impact_score: 3,
+      description: "Plan",
+      reason_for_change: "Reason",
+    });
+  });
+
+  it("accepts documented incident update title", async () => {
+    process.env.FREEITSM_TOOL_TIERS = "write";
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ data: {} }), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const result = await callTool("freeitsm_incident_update", { id: 7, title: "Network outage" }, credentials);
+    expect(result.isError).toBeUndefined();
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(JSON.parse(init.body as string)).toEqual({ title: "Network outage" });
+  });
+
   it("refuses tools whose tier is not enabled, without calling the API", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);

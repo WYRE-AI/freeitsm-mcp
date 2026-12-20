@@ -4,11 +4,12 @@ export type { Tool, CallToolResult };
 
 export type Tier = "read" | "write" | "admin";
 export type HttpMethod = "GET" | "POST" | "PATCH" | "DELETE";
+export type ParamType = "string" | "integer" | "number" | "boolean" | "array" | "object" | "null";
 
 export interface ParamSpec {
   /** Where the value is sent: URL path, query string or JSON body. */
   in: "path" | "query" | "body";
-  type?: "string" | "integer" | "number" | "boolean" | "array" | "object";
+  type?: ParamType | ParamType[];
   required?: boolean;
   description?: string;
 }

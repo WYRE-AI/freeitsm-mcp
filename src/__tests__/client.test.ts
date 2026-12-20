@@ -128,6 +128,23 @@ describe("request construction", () => {
     expect(JSON.parse(init.body as string)).toEqual({ priority: "High" });
   });
 
+  it("forwards explicit nulls for clearable task fields", async () => {
+    const fetchMock = vi.fn(async () => jsonResponse({ data: {} }));
+    vi.stubGlobal("fetch", fetchMock);
+    await execute(endpoint("freeitsm_task_update"), { id: 7, assigned_analyst_id: null, due_date: null }, credentials);
+    const { init } = lastCall(fetchMock);
+    expect(JSON.parse(init.body as string)).toEqual({ assigned_analyst_id: null, due_date: null });
+  });
+
+  it("rejects a null required id without calling the API", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const result = await execute(endpoint("freeitsm_task_update"), { id: null, title: "Blocked" }, credentials);
+    expect(result.ok).toBe(false);
+    expect(result.error?.message).toContain("id");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("rejects a missing path or required param without calling the API", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
