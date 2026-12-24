@@ -136,6 +136,19 @@ describe("request construction", () => {
     expect(JSON.parse(init.body as string)).toEqual({ assigned_analyst_id: null, due_date: null });
   });
 
+  it("declares the clearable freeitsm_asset_update fields as nullable and forwards explicit nulls", async () => {
+    const spec = endpoint("freeitsm_asset_update");
+    for (const field of ["order_number", "warranty_expiry", "manufacturer", "model", "operating_system"]) {
+      expect(spec.params[field]?.type).toEqual(["string", "null"]);
+    }
+    expect(spec.params.memory?.type).toEqual(["integer", "null"]);
+    const fetchMock = vi.fn(async () => jsonResponse({ data: {} }));
+    vi.stubGlobal("fetch", fetchMock);
+    await execute(spec, { id: 3, order_number: null, warranty_expiry: null, manufacturer: null, model: null, memory: null, operating_system: null }, credentials);
+    const { init } = lastCall(fetchMock);
+    expect(JSON.parse(init.body as string)).toEqual({ order_number: null, warranty_expiry: null, manufacturer: null, model: null, memory: null, operating_system: null });
+  });
+
   it("rejects a null required id without calling the API", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);

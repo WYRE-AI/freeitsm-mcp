@@ -751,12 +751,12 @@ export const ENDPOINTS: readonly EndpointSpec[] = [
       },
       order_number: {
         in: "body",
-        type: "string",
+        type: ["string", "null"],
         description: "Lifecycle",
       },
       warranty_expiry: {
         in: "body",
-        type: "string",
+        type: ["string", "null"],
         description: "Lifecycle",
       },
       hostname: {
@@ -765,12 +765,12 @@ export const ENDPOINTS: readonly EndpointSpec[] = [
       },
       manufacturer: {
         in: "body",
-        type: "string",
+        type: ["string", "null"],
         description: "Hardware & OS fields",
       },
       model: {
         in: "body",
-        type: "string",
+        type: ["string", "null"],
         description: "Hardware & OS fields",
       },
       service_tag: {
@@ -779,12 +779,12 @@ export const ENDPOINTS: readonly EndpointSpec[] = [
       },
       memory: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Hardware & OS fields",
       },
       operating_system: {
         in: "body",
-        type: "string",
+        type: ["string", "null"],
         description: "Hardware & OS fields",
       },
       fields: {
