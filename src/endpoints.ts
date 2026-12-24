@@ -2114,12 +2114,12 @@ export const ENDPOINTS: readonly EndpointSpec[] = [
       },
       assigned_analyst_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Assignment",
       },
       assigned_team_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Assignment",
       },
       start_date: {
@@ -2128,27 +2128,27 @@ export const ENDPOINTS: readonly EndpointSpec[] = [
       },
       due_date: {
         in: "body",
-        type: "string",
+        type: ["string", "null"],
         description: "YYYY-MM-DD. estimate_hours (3.3.0): how long it should take, in hours (e.g. 1.5); null = not estimated",
       },
       parent_task_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Make this a subtask of this task",
       },
       ticket_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Link to a record",
       },
       change_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Link to a record",
       },
       contract_id: {
         in: "body",
-        type: "integer",
+        type: ["integer", "null"],
         description: "Link to a record",
       },
       tags: {
