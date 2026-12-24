@@ -215,7 +215,11 @@ export async function execute(
       } as RequestInit);
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
-      return fail("network", redact(`Request to FreeITSM failed: ${reason}`, secrets));
+      const mutationOutcome =
+        endpoint.method === "GET"
+          ? ""
+          : " The outcome of this write is unknown: FreeITSM may have applied it before the connection failed. Check the current state in FreeITSM before retrying.";
+      return fail("network", redact(`Request to FreeITSM failed: ${reason}`, secrets) + mutationOutcome);
     }
 
     if (response.status >= 300 && response.status < 400) {
